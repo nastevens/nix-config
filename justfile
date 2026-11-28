@@ -16,6 +16,14 @@ up:
     git diff --staged --quiet -- {{lockfile}} || \
     git commit -m "nix: update flake.lock" -- {{lockfile}}
 
+# Run pre-commit hooks
+check:
+  nix flake check
+
+# Run code formatting
+fmt:
+  nix fmt
+
 # Build NixOS with high verbosity. Extra arguments are passed nixos-rebuild
 build *args:
   nixos-rebuild build --flake . --no-link --show-trace {{args}}
