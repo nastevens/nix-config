@@ -1,9 +1,8 @@
 {
-  pkgs,
-  lib,
-  fetchFromGitHub,
-  tmuxPlugins,
   cacheHome,
+  fetchFromGitHub,
+  lib,
+  tmuxPlugins,
   ...
 }:
 {

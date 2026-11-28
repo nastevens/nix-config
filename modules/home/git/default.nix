@@ -1,7 +1,7 @@
 {
   flake,
-  pkgs,
   lib,
+  pkgs,
   ...
 }:
 

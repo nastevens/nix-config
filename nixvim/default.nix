@@ -84,7 +84,7 @@
       event = [ "BufNewFile" ];
       pattern = [ "*/vimwiki/diary/*.wiki" ];
       command =
-        ''silent 0read ${./diary.tmpl.wiki}''
+        "silent 0read ${./diary.tmpl.wiki}"
         + ''| exe "1,1s/dts/" .. expand('%:t:r') .. "/"''
         + ''| exe "$,$d"'';
     }

@@ -1,5 +1,3 @@
-{ ... }:
-
 {
   services.factorio = {
     enable = true;

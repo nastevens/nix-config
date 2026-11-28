@@ -1,11 +1,10 @@
 {
   lib,
-  pkgs,
   tmuxPlugins,
   ...
 }:
 {
-  grayspace = tmuxPlugins.mkTmuxPlugin rec {
+  grayspace = tmuxPlugins.mkTmuxPlugin {
     pluginName = "grayspace";
     version = "unstable";
     src = lib.fileset.toSource {
