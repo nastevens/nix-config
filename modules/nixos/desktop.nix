@@ -1,8 +1,15 @@
-{ flake, pkgs, ... }:
+{
+  config,
+  flake,
+  lib,
+  pkgs,
+  ...
+}:
 
 let
-  inherit (flake) config inputs;
+  inherit (flake) inputs;
   inherit (inputs) self;
+  inherit (flake.config) me;
 in
 {
   imports = [
@@ -14,7 +21,7 @@ in
     (
       { ... }:
       {
-        home-manager.users.${config.me.username} = {
+        home-manager.users.${me.username} = {
           imports = [
             self.homeModules.desktop
           ];
@@ -38,7 +45,7 @@ in
   ];
 
   security.polkit.enable = true;
-  security.pam.services.${config.me.username}.enableGnomeKeyring = true;
+  security.pam.services.${me.username}.enableGnomeKeyring = true;
 
   environment.systemPackages = with pkgs; [
     bandwhich # Needs sudo, make available system-wide
@@ -80,15 +87,8 @@ in
 
   services.greetd = {
     enable = true;
-    settings = {
-      default_session.command = ''
-        ${pkgs.tuigreet}/bin/tuigreet \
-          --time \
-          --asterisks \
-          --user-menu \
-          --cmd start-hyprland
-      '';
-    };
+    useTextGreeter = true;
+    settings.default_session.command = "${lib.getExe pkgs.tuigreet} --sessions ${config.services.displayManager.sessionData.desktops}/share/wayland-sessions --time --asterisks --user ${me.username} --cmd start-hyprland";
   };
 
   programs.hyprland = {
@@ -105,9 +105,9 @@ in
   # Thumbnail generation
   services.tumbler.enable = true;
 
-  environment.etc."greetd/environments".text = ''
-    hyprland
-  '';
+  # environment.etc."greetd/environments".text = ''
+  #   hyprland
+  # '';
 
   # Caching used for hyprland upstream
   nix.settings = {
