@@ -13,6 +13,7 @@
   ];
 
   home.pointerCursor = {
+    enable = true;
     gtk.enable = true;
     package = pkgs.openzone-cursors;
     name = "OpenZone_Black";
