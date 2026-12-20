@@ -8,7 +8,7 @@
     pithos
 
     # chat
-    (discord.override { nss = nss_latest; })
+    discord
     element-desktop
     signal-desktop
     slack
